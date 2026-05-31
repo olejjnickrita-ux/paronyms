@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Паронимы ЕГЭ — тренажёр</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <aside class="panel">
+      <div class="brand">
+        <div class="logo">≠</div>
+        <div>
+          <h1>Паронимы ЕГЭ</h1>
+          <p>Автор @margo_uchit</p>
+        </div>
+      </div>
+
+      <section class="stats">
+        <div class="progress-label">
+          <span>Прогресс</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-bar"><span id="progressBar"></span></div>
+
+        <div class="stat-grid">
+          <div><small>ответов</small><b id="answersCount">0</b></div>
+          <div><small>точность</small><b id="accuracy">0%</b></div>
+          <div><small>освоено</small><b id="masteredCount">0/0</b></div>
+          <div><small>ошибок</small><b id="errorsCount">0</b></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <label>режим</label>
+        <div class="segmented">
+          <button id="modeAll" class="active" data-mode="all">все</button>
+          <button id="modeErrors" data-mode="errors">ошибки</button>
+          <button id="modeLearning" data-mode="learning">не освоено</button>
+        </div>
+
+        <label for="groupSize">размер группы</label>
+        <select id="groupSize">
+          <option value="one">одна группа</option>
+          <option value="two">две короткие группы</option>
+        </select>
+
+        <button id="newSessionBtn" class="primary">новая сессия</button>
+        <button id="resetBtn" class="secondary">сбросить прогресс</button>
+      </section>
+
+      <section class="hint-box">
+        <b>Как засчитывается прогресс</b>
+        <p>Группа считается освоенной после 3 правильных прохождений подряд. Ошибка сбрасывает серию и возвращает группу на быстрый повтор.</p>
+      </section>
+    </aside>
+
+    <section class="trainer">
+      <div class="topline">
+        <div>
+          <p class="eyebrow" id="modeLabel">все группы</p>
+          <h2>Соотнесите паронимы с их значениями</h2>
+        </div>
+        <div class="counter" id="counter">1 / 141</div>
+      </div>
+
+      <div class="group-title" id="groupTitle"></div>
+
+      <div class="workspace">
+        <section class="column">
+          <h3>Паронимы</h3>
+          <div id="termsList" class="cards"></div>
+        </section>
+
+        <section class="column">
+          <h3>Значения</h3>
+          <div id="meaningsList" class="cards"></div>
+        </section>
+      </div>
+
+      <div class="pairs-block">
+        <div class="pairs-head">
+          <h3>Мои пары</h3>
+          <button id="clearPairsBtn">очистить</button>
+        </div>
+        <div id="pairsList" class="pairs-list empty">Нажмите на пароним, затем на его значение.</div>
+      </div>
+
+      <div class="result" id="resultBox" hidden></div>
+
+      <div class="actions">
+        <button id="checkBtn" class="primary">проверить</button>
+        <button id="nextBtn" class="secondary" disabled>далее</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
